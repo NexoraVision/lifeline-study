@@ -11,14 +11,14 @@ header{background:linear-gradient(120deg,#0d223b,#174c78);color:white;padding:25
 .brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:#18b5b0;display:grid;place-items:center;font-size:24px}.brand h1{margin:0;letter-spacing:3px;font-size:24px}.brand small{display:block;color:#b7d4e9;margin-top:3px}
 main{max-width:1150px;margin:auto;padding:25px 18px 60px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}.search{flex:1;min-width:220px;padding:13px 15px;border:1px solid var(--border);border-radius:12px;background:white;font-size:15px}
 button,select{border:0;border-radius:11px;padding:12px 15px;cursor:pointer;font-weight:650}button.primary{background:var(--blue);color:white}button.secondary{background:white;color:var(--ink);border:1px solid var(--border)}button:hover{filter:brightness(.96)}
-h2{margin:10px 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}.book{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:var(--shadow);cursor:pointer;transition:.15s}.book:hover{transform:translateY(-2px)}.cover{height:105px;border-radius:13px;display:grid;place-items:center;font-size:44px;background:linear-gradient(135deg,#e0f2fe,#d1fae5);margin-bottom:14px}.book h3{margin:0 0 7px}.book p{color:var(--muted);margin:0;font-size:14px}.count{margin-top:14px;color:var(--blue);font-size:13px;font-weight:700}
-.hidden{display:none!important}.back{margin-bottom:18px}.bookhead{display:flex;gap:16px;align-items:center;background:white;padding:20px;border:1px solid var(--border);border-radius:18px;margin-bottom:20px}.bookhead .cover{width:95px;height:95px;margin:0;flex:none}.cover img{width:100%;height:100%;object-fit:cover;border-radius:13px}.book .cover img{width:100%;height:100%;object-fit:cover;border-radius:13px}.bookhead h2{margin:0 0 5px}.chapterlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.chapter{padding:17px;border-radius:16px;background:white;border:1px solid var(--border);cursor:pointer}.chapter h3{margin:0 0 8px}.chapter p{margin:0;color:var(--muted);font-size:14px}
+h2{margin:10px 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}.book{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:var(--shadow);cursor:pointer;transition:.15s}.book:hover{transform:translateY(-2px)}.cover{height:150px;border-radius:13px;display:grid;place-items:center;font-size:44px;background:linear-gradient(135deg,#e0f2fe,#d1fae5);margin-bottom:14px;overflow:hidden}.book>.cover{height:175px;margin-bottom:16px}.book h3{line-height:1.35;overflow-wrap:anywhere}.book .cover img{object-fit:contain!important;background:#f8fafc}.book h3{margin:0 0 7px}.book p{color:var(--muted);margin:0;font-size:14px}.count{margin-top:14px;color:var(--blue);font-size:13px;font-weight:700}
+.hidden{display:none!important}.back{margin-bottom:18px}.bookhead{display:flex;gap:16px;align-items:center;background:white;padding:20px;border:1px solid var(--border);border-radius:18px;margin-bottom:20px}.bookhead .cover{width:95px;height:95px;margin:0;flex:none}.cover img{width:100%;height:100%;object-fit:cover;border-radius:13px}.book .cover img{width:100%;height:100%;object-fit:contain;border-radius:13px}.bookhead h2{margin:0 0 5px}.chapterlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.chapter{padding:17px;border-radius:16px;background:white;border:1px solid var(--border);cursor:pointer}.chapter h3{margin:0 0 8px}.chapter p{margin:0;color:var(--muted);font-size:14px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab{background:#e8eef5;color:#334155}.tab.active{background:#1769aa;color:white}.contentpanel{background:white;border:1px solid var(--border);border-radius:18px;padding:22px;min-height:180px}.contentpanel h3{margin-top:0}.field{width:100%;padding:11px;border:1px solid var(--border);border-radius:10px;font:inherit;margin:7px 0 12px}.textarea{min-height:140px;resize:vertical}.note{white-space:pre-wrap;line-height:1.6}.empty{color:var(--muted);padding:24px;text-align:center}
 dialog{border:0;border-radius:18px;padding:24px;width:min(520px,92vw);box-shadow:0 20px 70px #0003}dialog::backdrop{background:#10203388}dialog h2{margin-top:0}footer{color:var(--muted);text-align:center;margin-top:35px;font-size:13px}
 @media(max-width:600px){header{padding:20px}.bookhead{align-items:flex-start}.bookhead .cover{width:70px;height:70px;font-size:32px}.contentpanel{padding:16px}}
 </style>
 </head><body>
-<header><div class="brand"><div class="logo">✚</div><div><h1>LIFELINE</h1><small>Medical Learning Library</small></div></div><div id="langWrap"><select id="lang" aria-label="Language"><option value="en">English</option><option value="fa">فارسی</option><option value="fi">Suomi</option></select></div></header>
+<header><div class="brand"><div class="logo">✚</div><div><h1>LIFELINE</h1><small>Medical Learning Library</small></div></div><div id="langWrap"><select id="lang" aria-label="Language" onchange="setLanguage(this.value)"><option value="en">English</option><option value="fa">فارسی</option><option value="fi">Suomi</option></select></div></header>
 <main>
 <section id="home"><div class="toolbar"><input id="search" class="search" placeholder="Search books, chapters, notes, vocabulary…"><button class="primary" onclick="openBookDialog()">＋ Add book</button></div><h2>My Library</h2><div id="bookgrid" class="grid"></div>
 <div class="toolbar" style="margin-top:25px"><button class="secondary" onclick="showMindMap()">🗺️ Mind Map</button><button class="secondary" onclick="showFlashcards()">🃏 Flashcards</button></div>
@@ -59,14 +59,220 @@ function addCard(){let front=fcfront.value.trim(),back=fcback.value.trim();if(!f
 function renderCards(){let cards=JSON.parse(localStorage.getItem('lifeline_cards')||'[]'),el=document.getElementById('deck');if(!el)return;el.innerHTML=cards.length?cards.map((c,i)=>`<article class="book" onclick="flipCard(this,${i})"><h3>${esc(c.front)}</h3><p class="answer hidden">${esc(c.back)}</p><div class="count">Tap to reveal</div></article>`).join(''):'<p class="empty">No flashcards yet.</p>'}
 function flipCard(el,i){let p=el.querySelector('.answer');p.classList.toggle('hidden');}
 
+
+const translations={en:{search:'Search books, chapters, notes, vocabulary…',addBook:'＋ Add book',library:'My Library',mind:'🗺️ Mind Map',cards:'🃏 Flashcards',backLib:'← Library',addChapter:'＋ Add chapter',chapterSearch:'Search chapters…',tabs:{lesson:'Lesson',vocab:'Vocabulary',important:'Important notes',instructions:'Instructions',images:'Images',practice:'Practice'},save:'Save section',write:'Write or paste content here…'},fa:{search:'جستجوی کتاب، فصل، یادداشت و لغات…',addBook:'＋ افزودن کتاب',library:'کتابخانه من',mind:'🗺️ نقشه ذهنی',cards:'🃏 فلش‌کارت',backLib:'← کتابخانه',addChapter:'＋ افزودن فصل',chapterSearch:'جستجوی فصل…',tabs:{lesson:'درس',vocab:'لغات',important:'نکات مهم',instructions:'دستورالعمل',images:'تصاویر',practice:'تمرین'},save:'ذخیره بخش',write:'متن را بنویسید یا وارد کنید…'},fi:{search:'Hae kirjoja, lukuja, muistiinpanoja ja sanastoa…',addBook:'＋ Lisää kirja',library:'Kirjastoni',mind:'🗺️ Miellekartta',cards:'🃏 Muistikortit',backLib:'← Kirjasto',addChapter:'＋ Lisää luku',chapterSearch:'Hae lukuja…',tabs:{lesson:'Oppitunti',vocab:'Sanasto',important:'Tärkeät asiat',instructions:'Ohjeet',images:'Kuvat',practice:'Harjoitus'},save:'Tallenna osio',write:'Kirjoita tai liitä sisältö…'}};
+let uiLang=localStorage.getItem('lifeline_lang')||'en';
+function setLanguage(l){uiLang=l;localStorage.setItem('lifeline_lang',l);applyLanguage();if(currentChapter)renderTabs();renderBooks(search.value);if(currentBook)renderBook()}
+function applyLanguage(){let t=translations[uiLang];document.documentElement.lang=uiLang;search.placeholder=t.search;document.querySelector('#home .toolbar button').textContent=t.addBook;document.querySelector('#home h2').textContent=t.library;document.querySelectorAll('#home .toolbar button.secondary')[0].textContent=t.mind;document.querySelectorAll('#home .toolbar button.secondary')[1].textContent=t.cards;document.querySelector('#bookview .back').textContent=t.backLib;document.querySelector('#bookview .toolbar button').textContent=t.addChapter;chaptersearch.placeholder=t.chapterSearch;document.querySelector('#chapterview .back').textContent=uiLang==='fa'?'← فصل‌ها':uiLang==='fi'?'← Luvut':'← Chapters';}
+function localizedContent(c){return (c.content&&c.content[uiLang]&&typeof c.content[uiLang]==='object')?c.content[uiLang]:(c.content||{})}
+function seedChapterOne(){let b=data.find(x=>x.title==='Hyvinvoinnin ja toimintakyvyn edistäminen');if(!b)return;let c=b.chapters.find(x=>x.title.includes('Lähihoitajan työ'));if(!c)return;let fin={lesson:`Lähihoitajan työ – Luku 1
+
+Asiakasturvallisuus ja ilmoitusvelvollisuus
+Sosiaalihuoltolain 48 §:n mukaan lähihoitajan tulee ilmoittaa havaitsemistaan epäkohdista tai niiden uhasta sosiaalihuollon toteuttamisessa. Ilmoitus tehdään yleensä työyksikön järjestelmään (esimerkiksi Spro) ja välittyy esimiehelle sekä vastuulliselle viranomaiselle. Ilmoituksesta ei saa seurata työntekijälle kielteisiä vastatoimia. Jos epäkohtaa ei korjata viivytyksettä, asiasta ilmoitetaan aluehallintovirastolle.
+
+Ilmoitus tehdään, jos asiakkaan fyysinen, psyykkinen, sosiaalinen tai taloudellinen turvallisuus vaarantuu, asiakasta kohdellaan epäasiallisesti tai toimintakulttuuri aiheuttaa vahinkoa.
+
+Kaltoinkohtelu voi olla fyysistä, psyykkistä, seksuaalista, taloudellista tai kemiallista; myös hoidon laiminlyönti on kaltoinkohtelua.
+
+Vanhuspalvelulaki
+Laki edistää ikääntyneiden hyvinvointia, toimintakykyä ja tarpeenmukaisia palveluja. Palvelut perustuvat tarpeisiin, puolisoille voidaan järjestää mahdollisuus asua yhdessä, johtaja vastaa omavalvonnasta ja palveluja kehitetään palautteen avulla. Henkilöstön määrän ja osaamisen on vastattava asiakkaiden tarpeita.
+
+Kestävä kehitys
+Neljä ulottuvuutta: ekologinen, taloudellinen, kulttuurinen ja sosiaalinen kestävyys.
+Ekologinen: järkevä materiaalien käyttö, lajittelu, veden ja energian säästö, kertakäyttötuotteiden harkittu käyttö.
+Taloudellinen: ehkäisevä hoito, itsenäisen selviytymisen tukeminen, teknologian hyödyntäminen sekä turvallisuuden edistäminen.
+Kulttuurinen: asiakkaan identiteetin, tapojen, arvojen ja uskonnon kunnioittaminen.
+Sosiaalinen: osallisuus, kuunteleminen, yhdenvertaisuus, syrjäytymisen ehkäisy ja yhteisöllisyys.
+
+Ympäristövastuu työssä
+Noudatetaan työyksikön ympäristöohjeita, lajitellaan jätteet ja tietosuojajäte oikein, ehkäistään jätteen syntyä, käsitellään vaaralliset jätteet (lääkkeet, terävät, tartuntavaaralliset) asianmukaisesti, käytetään kemikaaleja turvallisesti sekä säästetään energiaa ja vettä.
+
+Tulevaisuuden haasteita: väestön ikääntyminen, hoidon tarpeen kasvu, henkilöstön riittävyys ja osaaminen, palvelujen laatu, syrjäytyminen, elintapasairaudet, jäte- ja energiankulutus sekä lasten ja nuorten palvelut.
+
+Lähihoitajan periaatteita: asiakkaan terveys, hyvinvointi, toimintakyky, turvallisuus, yksilöllisyys, itsemääräämisoikeus, oikeudet, eettisyys, tasa-arvo, tietosuoja ja epäkohtiin puuttuminen.`,vocab:`ilmoitusvelvollisuus — ilmoitusvelvollisuus — ilmoitusvelvollisuus
+epäkohta — puute / ongelma — epäkohta
+uhka — uhka — uhka
+asiakasturvallisuus — asiakkaan turvallisuus — asiakasturvallisuus
+kaltoinkohtelu — väärinkäyttö / huono kohtelu — kaltoinkohtelu
+laiminlyönti — laiminlyönti — laiminlyönti
+omavalvonta — omavalvonta — omavalvonta
+itsemääräämisoikeus — oikeus päättää itse — itsemääräämisoikeus
+ yhdenvertaisuus — yhdenvertaisuus — yhdenvertaisuus
+ ekologinen kestävyys — ekologinen kestävyys — ekologinen kestävyys
+taloudellinen kestävyys — taloudellinen kestävyys — taloudellinen kestävyys
+kulttuurinen kestävyys — kulttuurinen kestävyys — kulttuurinen kestävyys
+sosiaalinen kestävyys — sosiaalinen kestävyys — sosiaalinen kestävyys
+ tietosuoja — tietosuoja — tietosuoja
+ särmäjäte — terävien esineiden jäte — särmäjäte`,important:`• Ilmoitusvelvollisuus kuuluu työntekijän vastuuseen, kun hän havaitsee epäkohdan tai sen uhkan.
+• Ilmoitus ei saa aiheuttaa kielteisiä vastatoimia työntekijälle.
+• Epäkohtaan puututaan viivytyksettä; tarvittaessa ilmoitetaan aluehallintovirastolle.
+• Kaltoinkohteluun kuuluu myös laiminlyönti ja tarpeeton lääkkeiden käyttö.
+• Omavalvonta tukee palvelujen laatua, turvallisuutta ja asianmukaisuutta.
+• Kestävä kehitys sisältää neljä näkökulmaa: ekologinen, taloudellinen, kulttuurinen ja sosiaalinen.
+• Asiakkaan oikeudet, turvallisuus, yksilöllisyys, osallisuus ja tietosuoja ovat keskeisiä.`,instructions:`1. Tunnista asiakkaan turvallisuutta tai palvelua koskeva epäkohta.
+2. Toimi työyksikön ilmoitusohjeen mukaan ja kirjaa havainto asiallisesti.
+3. Tee ilmoitus sovitussa järjestelmässä (esim. Spro) ja varmista, että se välittyy.
+4. Seuraa, että epäkohtaan reagoidaan; jos sitä ei korjata, vie asia ohjeiden mukaisesti eteenpäin.
+5. Noudata omavalvonta-, tietosuoja-, jäte-, kemikaali- ja ympäristöohjeita.`,images:`Mind map -aiheita: ilmoitusvelvollisuus; kaltoinkohtelun muodot; vanhuspalvelulaki; omavalvonta; kestävän kehityksen 4 näkökulmaa; jätehuolto; asiakkaan oikeudet. Lisää omat kuvat tähän osioon.`,practice:`1) Milloin lähihoitajalla on ilmoitusvelvollisuus?
+Vastaus: Kun hän huomaa epäkohtia tai niiden uhkaa sosiaalihuollon toteuttamisessa.
+
+2) Mitä kaltoinkohtelun muotoja on?
+Vastaus: Fyysinen, psyykkinen, seksuaalinen, taloudellinen, kemiallinen kaltoinkohtelu sekä laiminlyönti.
+
+3) Mitkä ovat kestävän kehityksen neljä näkökulmaa?
+Vastaus: Ekologinen, taloudellinen, kulttuurinen ja sosiaalinen.
+
+4) Miten lähihoitaja edistää ekologista kestävyyttä?
+Vastaus: Lajittelee, säästää vettä ja energiaa, vähentää turhaa jätettä ja käyttää tarvikkeita järkevästi turvallisuudesta tinkimättä.
+
+5) Mitä omavalvonnalla varmistetaan?
+Vastaus: Palvelujen laatu, turvallisuus ja asianmukaisuus.`};
+let en={lesson:`PRACTICAL NURSE WORK — CHAPTER 1
+
+Client safety and duty to report
+Under section 48 of the Social Welfare Act, a practical nurse must report observed shortcomings or risks in the delivery of social services. Reports are usually made through the workplace system (for example Spro) and forwarded to the supervisor and responsible authority. Reporting must not result in negative retaliation against the employee. If the issue is not corrected promptly, it is reported to the Regional State Administrative Agency.
+
+A report is required when a client's physical, psychological, social or financial safety is at risk, when the client is treated inappropriately, or when the workplace culture causes harm.
+
+Abuse can be physical, psychological, sexual, financial or chemical; neglect is also abuse.
+
+Elderly-care legislation
+The law promotes older people's wellbeing, functional ability and access to services according to their needs. Services are based on needs, spouses may be given the opportunity to live together, managers ensure self-monitoring, and services are improved using feedback. Staffing and skills must match client needs.
+
+Sustainable development
+Four dimensions: ecological, economic, cultural and social sustainability. Ecological: responsible materials use, sorting, saving water and energy, thoughtful use of disposable items. Economic: preventive care, supporting independence, using technology and promoting safety. Cultural: respecting identity, customs, values and religion. Social: participation, listening, equality, preventing exclusion and community.
+
+Environmental responsibility
+Follow workplace environmental guidelines, sort ordinary and confidential waste, prevent waste, handle hazardous waste (medicines, sharps, infectious waste) correctly, use chemicals safely and conserve water and energy.
+
+Future challenges include ageing population, increasing care needs, workforce capacity and competence, quality, exclusion, lifestyle diseases, waste and energy use, and services for children and young people.
+
+Core principles: client health, wellbeing, functional ability, safety, individual needs, self-determination, rights, ethics, equality, privacy and addressing concerns.`,vocab:`ilmoitusvelvollisuus — duty to report
+epäkohta — shortcoming / concern
+uhka — threat / risk
+asiakasturvallisuus — client safety
+kaltoinkohtelu — abuse / mistreatment
+laiminlyönti — neglect
+omavalvonta — self-monitoring
+itsemääräämisoikeus — self-determination
+yhdenvertaisuus — equality
+ekologinen kestävyys — ecological sustainability
+taloudellinen kestävyys — economic sustainability
+kulttuurinen kestävyys — cultural sustainability
+sosiaalinen kestävyys — social sustainability
+tietosuoja — data privacy
+särmäjäte — sharps waste`,important:`• Reporting concerns is part of the nurse's responsibility.
+• Reporting must not lead to retaliation.
+• Follow up; escalate if the concern is not addressed.
+• Abuse includes neglect and unnecessary medication.
+• Self-monitoring supports service quality, safety and proper care.
+• Sustainable development has four dimensions.
+• Client rights, safety, individuality, participation and privacy are central.`,instructions:`1. Identify a concern or risk to client safety or service quality.
+2. Follow workplace reporting instructions and document objectively.
+3. Submit the report in the designated system (e.g. Spro).
+4. Follow up; escalate according to local guidance if unresolved.
+5. Follow self-monitoring, privacy, waste, chemical and environmental procedures.`,images:`Suggested diagrams: duty to report; forms of abuse; elderly-care legislation; self-monitoring; four dimensions of sustainability; waste handling; client rights. Add images here.`,practice:`1) When must a practical nurse report?
+Answer: When they notice shortcomings or risks in social-service delivery.
+
+2) What forms of abuse are there?
+Answer: Physical, psychological, sexual, financial, chemical abuse and neglect.
+
+3) Name the four dimensions of sustainability.
+Answer: Ecological, economic, cultural and social.
+
+4) How can a nurse support ecological sustainability?
+Answer: Sort waste, conserve water and energy, reduce unnecessary waste and use supplies responsibly without compromising safety.
+
+5) What does self-monitoring ensure?
+Answer: Service quality, safety and appropriateness.`};
+let fa={lesson:`کار لِهیتوایتاژر – فصل اول
+
+ایمنی مراجع و وظیفه گزارش‌دهی
+طبق ماده ۴۸ قانون خدمات اجتماعی، مراقب باید مشکلات یا خطرهای مشاهده‌شده در اجرای خدمات اجتماعی را گزارش کند. گزارش معمولاً در سامانه محل کار (مثلاً Spro) ثبت و به سرپرست و مسئول مربوط ارسال می‌شود. گزارش نباید موجب اقدامات منفی علیه کارمند شود. اگر مشکل به‌سرعت اصلاح نشود، موضوع به اداره منطقه‌ای نظارت (AVI) گزارش می‌شود.
+
+وقتی ایمنی جسمی، روانی، اجتماعی یا مالی مراجع در خطر باشد، برخورد نامناسب رخ دهد یا فرهنگ کاری باعث آسیب شود، باید گزارش داد.
+
+بدرفتاری می‌تواند جسمی، روانی، جنسی، مالی یا شیمیایی باشد؛ بی‌توجهی در مراقبت نیز بدرفتاری محسوب می‌شود.
+
+قانون خدمات سالمندان
+این قانون رفاه، توانایی عملکرد و دریافت خدمات متناسب با نیاز سالمندان را تقویت می‌کند. خدمات بر اساس نیاز تعیین می‌شوند؛ برای زوج‌ها امکان زندگی مشترک در نظر گرفته می‌شود؛ مدیر مسئول خودنظارتی است و خدمات با بازخورد بهتر می‌شوند. تعداد و مهارت کارکنان باید با نیاز مراجعان متناسب باشد.
+
+توسعه پایدار
+چهار بُعد: زیست‌محیطی، اقتصادی، فرهنگی و اجتماعی. زیست‌محیطی: مصرف منطقی مواد، تفکیک زباله، صرفه‌جویی آب و انرژی. اقتصادی: مراقبت پیشگیرانه، حمایت از استقلال، فناوری و ایمنی. فرهنگی: احترام به هویت، آداب، ارزش‌ها و دین. اجتماعی: مشارکت، شنیدن، برابری، جلوگیری از طرد و تقویت اجتماع.
+
+مسئولیت محیط‌زیستی
+پیروی از دستورهای محیط‌زیستی محل کار، تفکیک زباله معمولی و محرمانه، جلوگیری از تولید زباله، دفع صحیح مواد خطرناک (دارو، اجسام تیز، زباله عفونی)، استفاده ایمن از مواد شیمیایی و صرفه‌جویی آب و انرژی.
+
+چالش‌های آینده: سالمندی جمعیت، افزایش نیاز مراقبت، کمبود نیرو و مهارت، کیفیت خدمات، طرد اجتماعی، بیماری‌های سبک زندگی، مصرف انرژی و زباله و خدمات کودکان و نوجوانان.
+
+اصول کلیدی: سلامت، رفاه، توانایی عملکرد، ایمنی، نیازهای فردی، حق تصمیم‌گیری، حقوق، اخلاق، برابری، محرمانگی و رسیدگی به مشکلات.`,vocab:`ilmoitusvelvollisuus — وظیفه گزارش‌دهی
+epäkohta — مشکل / نقص
+uhka — تهدید / خطر
+asiakasturvallisuus — ایمنی مراجع
+kaltoinkohtelu — بدرفتاری
+laiminlyönti — کوتاهی / بی‌توجهی
+omavalvonta — خودنظارتی
+itsemääräämisoikeus — حق تصمیم‌گیری شخصی
+yhdenvertaisuus — برابری
+ekologinen kestävyys — پایداری زیست‌محیطی
+taloudellinen kestävyys — پایداری اقتصادی
+kulttuurinen kestävyys — پایداری فرهنگی
+sosiaalinen kestävyys — پایداری اجتماعی
+tietosuoja — حفاظت از اطلاعات
+särmäjäte — زباله اجسام تیز`,important:`• گزارش مشکلات و خطرها بخشی از مسئولیت مراقب است.
+• گزارش نباید موجب برخورد تلافی‌جویانه شود.
+• پیگیری کنید؛ اگر اصلاح نشد، طبق دستورالعمل به سطح بالاتر گزارش دهید.
+• بدرفتاری شامل بی‌توجهی و داروی غیرضروری نیز می‌شود.
+• خودنظارتی کیفیت، ایمنی و مناسب‌بودن خدمات را حمایت می‌کند.
+• توسعه پایدار چهار بُعد دارد.
+• حقوق، ایمنی، فردیت، مشارکت و محرمانگی مراجع مهم‌اند.`,instructions:`۱. مشکل یا خطر مربوط به ایمنی یا کیفیت خدمات را شناسایی کنید.
+۲. طبق دستور محل کار عمل و مشاهدات را دقیق ثبت کنید.
+۳. گزارش را در سامانه تعیین‌شده (مثلاً Spro) ثبت کنید.
+۴. پیگیری کنید و در صورت حل‌نشدن، طبق دستورالعمل ارجاع دهید.
+۵. دستورهای خودنظارتی، حفاظت اطلاعات، زباله، مواد شیمیایی و محیط‌زیست را رعایت کنید.`,images:`موضوع‌های پیشنهادی برای تصویر: وظیفه گزارش‌دهی؛ انواع بدرفتاری؛ قانون سالمندان؛ خودنظارتی؛ چهار بُعد توسعه پایدار؛ تفکیک زباله؛ حقوق مراجع.`,practice:`۱) چه زمانی مراقب باید گزارش دهد؟
+پاسخ: وقتی نقص یا خطر در اجرای خدمات اجتماعی مشاهده کند.
+
+۲) انواع بدرفتاری چیست؟
+پاسخ: جسمی، روانی، جنسی، مالی، شیمیایی و بی‌توجهی.
+
+۳) چهار بُعد توسعه پایدار چیست؟
+پاسخ: زیست‌محیطی، اقتصادی، فرهنگی و اجتماعی.
+
+۴) مراقب چگونه پایداری محیط‌زیستی را تقویت می‌کند؟
+پاسخ: تفکیک زباله، صرفه‌جویی آب و انرژی، کاهش زباله غیرضروری و استفاده مسئولانه از وسایل بدون به خطر انداختن ایمنی.
+
+۵) خودنظارتی چه چیزی را تضمین می‌کند؟
+پاسخ: کیفیت، ایمنی و مناسب‌بودن خدمات.`};
+ c.content={en,fa,fi};c.title='1. Lähihoitajan työ';c.desc='Work, professional ethics, reporting duty and sustainability';persist();
+ let map=`Lähihoitajan työ
+├─ Asiakasturvallisuus
+│  ├─ Ilmoitusvelvollisuus
+│  ├─ Epäkohdat ja riskit
+│  └─ Kaltoinkohtelu: fyysinen, psyykkinen, seksuaalinen, taloudellinen, kemiallinen, laiminlyönti
+├─ Vanhuspalvelulaki
+│  ├─ Tarpeisiin perustuvat palvelut
+│  ├─ Omavalvonta
+│  └─ Riittävä henkilöstö ja osaaminen
+├─ Kestävä kehitys
+│  ├─ Ekologinen
+│  ├─ Taloudellinen
+│  ├─ Kulttuurinen
+│  └─ Sosiaalinen
+└─ Ympäristövastuu
+   ├─ Jätteet ja tietosuoja
+   ├─ Kemikaalit ja vaaralliset jätteet
+   └─ Vesi ja energia`;let maps=JSON.parse(localStorage.getItem('lifeline_maps')||'[]');if(!maps.some(m=>m.title==='Luku 1 — Lähihoitajan työ'))maps.unshift({title:'Luku 1 — Lähihoitajan työ',content:map});localStorage.setItem('lifeline_maps',JSON.stringify(maps));
+ let cards=[['Ilmoitusvelvollisuus','Työntekijän velvollisuus ilmoittaa havaitsemistaan epäkohdista tai niiden uhasta.'],['Kaltoinkohtelu','Fyysinen, psyykkinen, seksuaalinen, taloudellinen, kemiallinen tai laiminlyönti.'],['Omavalvonta','Työyksikön toimintaa seurataan laadun, turvallisuuden ja asianmukaisuuden varmistamiseksi.'],['Kestävän kehityksen 4 näkökulmaa','Ekologinen, taloudellinen, kulttuurinen ja sosiaalinen.'],['Tietosuoja','Asiakkaan henkilötietojen ja yksityisyyden suojaaminen.'],['Ekologinen kestävyys hoitotyössä','Jätteiden lajittelu, veden ja energian säästö sekä vastuullinen materiaalien käyttö.'],['Itsemääräämisoikeus','Asiakkaan oikeus osallistua ja päättää itseään koskevista asioista.'],['Milloin ilmoitus tehdään?','Kun asiakkaan turvallisuus tai palvelun asianmukaisuus vaarantuu tai havaitaan epäkohta.']];let deck=JSON.parse(localStorage.getItem('lifeline_cards')||'[]');if(!deck.some(x=>x.source==='chapter1')){cards.forEach(x=>deck.push({front:x[0],back:x[1],source:'chapter1'}));localStorage.setItem('lifeline_cards',JSON.stringify(deck));}
+}
+
 function renderBooks(query=''){let g=document.getElementById('bookgrid');g.innerHTML='';let filtered=data.filter(b=>(b.title+' '+b.desc+' '+JSON.stringify(b.chapters)).toLowerCase().includes(query.toLowerCase()));if(!filtered.length){g.innerHTML='<div class="empty">No books found. Add a book to get started.</div>';return}filtered.forEach(b=>{let el=document.createElement('article');el.className='book';el.innerHTML=`<div class="cover">${b.cover?`<img src="${esc(b.cover)}" alt="Book cover">`:esc(b.icon||'📘')}</div><h3>${esc(b.title)}</h3><p>${esc(b.desc||'')}</p><div class="count">${b.chapters.length} chapter(s)</div>`;el.onclick=()=>openBook(b.id);g.appendChild(el)})}
 function openBook(id){currentBook=data.find(x=>x.id===id);document.getElementById('home').classList.add('hidden');document.getElementById('bookview').classList.remove('hidden');document.getElementById('chapterview').classList.add('hidden');renderBook()}
-function renderBook(){let h=document.getElementById('bookhead');h.innerHTML=`<div class="cover">${currentBook.cover?`<img src="${esc(currentBook.cover)}" alt="Book cover">`:esc(currentBook.icon)}</div><div><h2>${esc(currentBook.title)}</h2><p>${esc(currentBook.desc||'')}</p></div>`;renderChapters()}
+function renderBook(){let h=document.getElementById('bookhead');h.innerHTML=`<div class="cover">${currentBook.cover?`<img src="${esc(currentBook.cover)}" alt="Book cover">`:esc(currentBook.icon)}</div><div class="bookheadtext"><h2>${esc(currentBook.title)}</h2><p>${esc(currentBook.desc||'')}</p></div>`;renderChapters()}
 function renderChapters(q=''){let g=document.getElementById('chaptergrid');g.innerHTML='';let cs=currentBook.chapters.filter(c=>(c.title+' '+c.desc+' '+JSON.stringify(c.content)).toLowerCase().includes(q.toLowerCase()));if(!cs.length){g.innerHTML='<div class="empty">No chapters yet. Add the first chapter.</div>';return}cs.forEach(c=>{let el=document.createElement('article');el.className='chapter';el.innerHTML=`<h3>📖 ${esc(c.title)}</h3><p>${esc(c.desc||'')}</p>`;el.onclick=()=>openChapter(c.id);g.appendChild(el)})}
 function openChapter(id){currentChapter=currentBook.chapters.find(c=>c.id===id);document.getElementById('bookview').classList.add('hidden');document.getElementById('chapterview').classList.remove('hidden');document.getElementById('chaptertitle').innerHTML=`<h2>${esc(currentChapter.title)}</h2><p style="color:var(--muted)">${esc(currentChapter.desc||'')}</p>`;renderTabs()}
 function renderTabs(){let t=document.getElementById('tabs');t.innerHTML='';keys.forEach(k=>{let b=document.createElement('button');b.className='tab'+(k===currentTab?' active':'');b.textContent=labels[k];b.onclick=()=>{currentTab=k;renderTabs()};t.appendChild(b)});renderPanel()}
-function renderPanel(){let p=document.getElementById('panel');let val=currentChapter.content[currentTab]||'';p.innerHTML=`<h3>${labels[currentTab]}</h3><textarea class="field textarea" id="contentedit" placeholder="Write or paste content here…">${esc(val)}</textarea><button class="primary" onclick="saveContent()">Save section</button>`}
-function saveContent(){currentChapter.content[currentTab]=document.getElementById('contentedit').value;persist();alert('Saved!')}
+function renderPanel(){let p=document.getElementById('panel');let val=localizedContent(currentChapter)[currentTab]||'';let t=translations[uiLang].tabs[currentTab];p.innerHTML=`<h3>${t}</h3><textarea dir="${uiLang==='fa'?'rtl':'auto'}" class="field textarea" id="contentedit" placeholder="${translations[uiLang].write}">${esc(val)}</textarea><button class="primary" onclick="saveContent()">${translations[uiLang].save}</button>`}
+function saveContent(){if(!currentChapter.content[uiLang])currentChapter.content[uiLang]={};currentChapter.content[uiLang][currentTab]=document.getElementById('contentedit').value;persist();alert(uiLang==='fa'?'ذخیره شد':'Saved!')}
 function openBookDialog(){document.getElementById('bookdialog').showModal()}
 function saveBook(){let title=document.getElementById('bookname').value.trim();if(!title)return alert('Please enter a book title');data.push({id:crypto.randomUUID(),title,desc:document.getElementById('bookdesc').value,icon:document.getElementById('bookicon').value||'📘',chapters:[]});persist();bookdialog.close();bookname.value='';bookdesc.value='';renderBooks(search.value)}
 function openChapterDialog(){chapterdialog.showModal()}
@@ -74,5 +280,5 @@ function saveChapter(){let title=chaptername.value.trim();if(!title)return alert
 function goHome(){home.classList.remove('hidden');bookview.classList.add('hidden');chapterview.classList.add('hidden')}
 function goBook(){bookview.classList.remove('hidden');chapterview.classList.add('hidden')}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-search.addEventListener('input',()=>renderBooks(search.value));chaptersearch.addEventListener('input',()=>renderChapters(chaptersearch.value));renderBooks();
+search.addEventListener('input',()=>renderBooks(search.value));chaptersearch.addEventListener('input',()=>renderChapters(chaptersearch.value));seedChapterOne();applyLanguage();renderBooks();
 </script></body></html>
