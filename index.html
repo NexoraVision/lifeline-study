@@ -41,12 +41,13 @@ let currentBook=null,currentChapter=null,currentTab='lesson';
 function persist(){localStorage.setItem('lifeline_data',JSON.stringify(data))}
 function seedHyvinvointiBook(){
  const title='Hyvinvoinnin ja toimintakyvyn edistäminen';
- if(data.some(b=>b.title===title)) return;
- const names=[
- 'Lähihoitajan työ','Asiakaslähtöinen suunnitelma','Toimintakyvyn tukeminen','Vuorovaikutus asiakkaan kanssa','Mielenterveys ja päihteettömyys','Aseptisen työskentelyn periaatteet','Hygienia, uni ja seksuaalisuus','Ravitsemus','Virtsaamisen seuranta','Ulostamisen seuranta','Hengitys','Verenkierto','Tajunnantaso','Lämpö- ja nestetasapaino sekä peruselintoimintojen arviointi','Haavanhoito','Kivun hoito','Saattohoidossa toimiminen','Palvelujärjestelmä ja sosiaaliset verkostot','Työkyvyn ylläpitäminen'];
+ const names=['Lähihoitajan työ','Asiakaslähtöinen suunnitelma','Toimintakyvyn tukeminen','Vuorovaikutus asiakkaan kanssa','Mielenterveys ja päihteettömyys','Aseptisen työskentelyn periaatteet','Hygienia, uni ja seksuaalisuus','Ravitsemus','Virtsaamisen seuranta','Ulostamisen seuranta','Hengitys','Verenkierto','Tajunnantaso','Lämpö- ja nestetasapaino sekä peruselintoimintojen arviointi','Haavanhoito','Kivun hoito','Saattohoidossa toimiminen','Palvelujärjestelmä ja sosiaaliset verkostot','Työkyvyn ylläpitäminen'];
  const descs=['Lähihoitajan työnkuva, ammattietiikka, omavalvonta ja lainsäädäntö','Kirjaaminen ja hoitotyön suunnittelu','Fyysisen, psyykkisen ja sosiaalisen toimintakyvyn tukeminen','Asiakkaan kohtaaminen ja vuorovaikutus','Mielenterveys ja päihteisiin liittyvät teemat','Infektioiden ehkäisy ja aseptinen työ','Hygienia, uni ja seksuaalinen hyvinvointi','Ruokavalio ja asiakkaan ravitsemuksessa avustaminen','Virtsaamisen seuranta ja apuvälineet','Ulostamisen seuranta ja ohjaus','Hengityksen seuranta ja avustaminen','Sydän ja verenkierto','Tajunnan ja orientaation arviointi','Lämpö, nesteet ja peruselintoiminnot','Haavojen arviointi ja hoito','Kivun tunnistaminen ja hoito','Palliatiivinen hoito ja saattohoito','Palvelut, tuki ja sosiaaliset verkostot','Työkyky, ergonomia ja työhyvinvointi'];
- const chapters=names.map((n,i)=>({id:'hyv-'+(i+1),title:(i+1)+'. '+n,desc:descs[i],content:{lesson:'',vocab:'',important:'',instructions:'',images:'',practice:''}}));
- data.push({id:'hyvinvointi-book',title,desc:'19 lukua · Lähihoitajan opintojen oppikirja',icon:'📘',cover:'book-cover.jpg',chapters});persist();
+ let b=data.find(x=>x.title===title);
+ if(!b){b={id:'hyvinvointi-book',title,desc:'19 lukua · Lähihoitajan opintojen oppikirja',icon:'📘',cover:'book-cover.jpg',chapters:[]};data.push(b)}
+ if(!Array.isArray(b.chapters))b.chapters=[];
+ names.forEach((n,i)=>{let c=b.chapters.find(x=>x.title.toLowerCase().includes(n.toLowerCase())||x.id==='hyv-'+(i+1));if(!c){c={id:'hyv-'+(i+1),title:(i+1)+'. '+n,desc:descs[i],content:{lesson:'',vocab:'',important:'',instructions:'',images:'',practice:''}};b.chapters.push(c)}c.id=c.id||'hyv-'+(i+1);c.desc=descs[i];if(!c.content||typeof c.content!=='object')c.content={lesson:'',vocab:'',important:'',instructions:'',images:'',practice:''};});
+ b.chapters.sort((a,b)=>{let an=parseInt((a.title.match(/^\d+/)||[])[0]||a.id.replace('hyv-',''))||99;let bn=parseInt((b.title.match(/^\d+/)||[])[0]||b.id.replace('hyv-',''))||99;return an-bn});persist();
 }
 seedHyvinvointiBook();
 
